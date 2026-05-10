@@ -1,0 +1,139 @@
+/* =========================================
+   JOURNAL PAGE GRID
+========================================= */
+.journal-grid {
+    display: grid;
+    grid-template-columns: 250px 1fr; /* Fixed 250px sidebar, the rest is the feed */
+    gap: 30px;
+    align-items: start;
+}
+
+@media (max-width: 800px) {
+    .journal-grid { grid-template-columns: 1fr; } 
+}
+
+/* =========================================
+   SIDEBAR (FILTERS)
+========================================= */
+.filter-sidebar {
+    background: white;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    position: sticky; /* Keeps it on screen while scrolling the feed */
+    top: 20px;
+}
+
+.filter-sidebar h3 {
+    font-size: 1.1rem;
+    color: #2c3e50;
+    margin-bottom: 15px;
+    border-bottom: 2px solid #ecf0f1;
+    padding-bottom: 10px;
+}
+
+.filter-list {
+    list-style: none;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.filter-link {
+    display: block;
+    padding: 10px 15px;
+    border-radius: 6px;
+    text-decoration: none;
+    color: #34495e;
+    font-weight: 500;
+    transition: all 0.2s ease;
+    background-color: #f8f9fa;
+}
+
+.filter-link:hover {
+    background-color: #e9ecef;
+    transform: translateX(5px);
+}
+
+.filter-link.active {
+    background-color: #087424;
+    color: white;
+    box-shadow: 0 2px 4px rgba(52, 152, 219, 0.3);
+}
+
+/* =========================================
+   JOURNAL FEED & CARDS
+========================================= */
+.journal-feed {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.journal-card {
+    background: white;
+    border-radius: 10px;
+    padding: 30px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.05);
+    border-left: 5px solid #2ecc71; /* Green accent for normal posts */
+}
+
+/* If the intern wrote about challenges, make the accent orange! */
+.journal-card.has-challenges {
+    border-left-color: #e67e22; 
+}
+
+.journal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.journal-title {
+    font-size: 1.4rem;
+    color: #2c3e50;
+    margin: 0;
+}
+
+.journal-meta {
+    font-size: 0.9rem;
+    color: #7f8c8d;
+    font-weight: bold;
+    display: flex;
+    gap: 15px;
+}
+
+.intern-badge {
+    background-color: #ecf0f1;
+    padding: 4px 10px;
+    border-radius: 20px;
+    color: #34495e;
+}
+
+/* Typography for the reading sections */
+.section-label {
+    font-size: 0.85rem;
+    text-transform: uppercase;
+    font-weight: bold;
+    color: #95a5a6;
+    letter-spacing: 0.5px;
+    margin-bottom: 5px;
+}
+
+.journal-content {
+    font-size: 1.05rem;
+    color: #34495e;
+    line-height: 1.7;
+    margin-bottom: 20px;
+}
+
+.journal-challenges {
+    background-color: #fff9f0; /* Very soft orange/yellow background */
+    border: 1px dashed #f39c12;
+    padding: 15px;
+    border-radius: 8px;
+    color: #d35400;
+}

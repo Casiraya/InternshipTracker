@@ -1,0 +1,181 @@
+/* =========================================
+   GLOBAL RESET & TYPOGRAPHY
+========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc; /* Very light slate gray/blue background */
+    color: #334155;
+    line-height: 1.6;
+    
+    /* Center the login box vertically and horizontally */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh; 
+}
+
+/* =========================================
+   AUTHENTICATION CARD
+========================================= */
+.auth-container {
+    background: white;
+    width: 100%;
+    max-width: 420px; /* Slightly wider for the modern look */
+    padding: 40px 35px;
+    border-radius: 12px;
+    box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
+    border: 1px solid #f1f5f9; /* Very subtle border instead of the heavy blue top */
+    margin: 20px;
+    text-align: center; /* Centers the logo and titles */
+}
+
+/* =========================================
+   BRANDING & HEADERS
+========================================= */
+.brand-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    font-size: 1.4rem;
+    font-weight: 800;
+    color: #059669; /* Theme Green */
+    margin-bottom: 25px;
+}
+
+.brand-logo::before {
+    content: '';
+    width: 10px;
+    height: 10px;
+    background-color: #10b981; /* Bright green dot */
+    border-radius: 50%;
+}
+
+.auth-container h2 {
+    color: #0f172a;
+    font-size: 2rem;
+    font-weight: 800;
+    margin-bottom: 8px;
+    letter-spacing: -0.5px;
+}
+
+.auth-subtitle {
+    color: #64748b;
+    font-size: 0.95rem;
+    margin-bottom: 30px;
+}
+
+/* =========================================
+   ALERT MESSAGES (Success/Error)
+========================================= */
+.auth-container p[style*="color: red;"],
+.auth-container p[style*="color: green;"] {
+    text-align: center;
+    padding: 12px;
+    border-radius: 8px;
+    font-weight: 600;
+    margin-bottom: 25px;
+    font-size: 0.9rem;
+}
+
+.auth-container p[style*="color: red;"] {
+    background-color: #fef2f2;
+    color: #dc2626 !important;
+    border: 1px solid #fecaca;
+}
+
+.auth-container p[style*="color: green;"] {
+    background-color: #dcfce7;
+    color: #16a34a !important;
+    border: 1px solid #bbf7d0;
+}
+
+/* =========================================
+   FORM ELEMENTS
+========================================= */
+.journal-form, form {
+    text-align: left; /* Keeps inputs aligned left while headers are centered */
+}
+
+.form-group {
+    margin-bottom: 20px;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #334155;
+    font-size: 0.9rem;
+}
+
+.form-group input {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    font-family: inherit;
+    font-size: 0.95rem;
+    color: #0f172a;
+    background-color: #ffffff;
+    transition: all 0.2s ease;
+}
+
+.form-group input::placeholder {
+    color: #94a3b8;
+}
+
+/* Focus state: When the user clicks inside the input box */
+.form-group input:focus {
+    outline: none;
+    border-color: #10b981; /* Green border on focus */
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.1); /* Soft green glow */
+}
+
+/* =========================================
+   BUTTON & FOOTER LINKS
+========================================= */
+button[type="submit"] {
+    width: 100%;
+    padding: 14px;
+    background-color: #059669; /* Theme Green */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    margin-top: 10px;
+}
+
+button[type="submit"]:hover {
+    background-color: #047857;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+.auth-footer {
+    text-align: center;
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #64748b;
+}
+
+.auth-footer a {
+    color: #059669;
+    text-decoration: none;
+    font-weight: 700;
+    transition: color 0.2s ease;
+}
+
+.auth-footer a:hover {
+    color: #047857;
+    text-decoration: underline;
+}

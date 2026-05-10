@@ -1,0 +1,466 @@
+/* =========================================
+   GLOBAL RESET & TYPOGRAPHY
+========================================= */
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8fafc; /* Matches dashboard background */
+    color: #333;
+    line-height: 1.6;
+}
+
+/* =========================================
+   LAYOUT & CONTAINERS
+========================================= */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    max-width: 100%;
+    margin: 0;
+    padding: 0;
+}
+
+/* =========================================
+   SIDEBAR NAVIGATION (Dark Green)
+========================================= */
+.sidebar {
+    width: 250px;
+    background-color: #0b4d3c;
+    color: white;
+    height: 100vh;
+    position: fixed;
+    top: 0;
+    left: 0;
+    display: flex;
+    flex-direction: column;
+    padding: 25px 20px;
+    z-index: 100;
+}
+
+.sidebar-logo {
+    font-size: 1.25rem;
+    font-weight: 700;
+    margin-bottom: 40px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.sidebar-logo::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: #10b981;
+    border-radius: 50%;
+}
+
+.nav-section-title {
+    font-size: 0.65rem;
+    color: #6ee7b7; 
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    margin-bottom: 10px;
+    padding-left: 10px;
+    font-weight: 600;
+}
+
+.sidebar-nav {
+    display: flex;
+    flex-direction: column;
+    gap: 5px;
+}
+
+.sidebar-nav a {
+    color: #d1fae5;
+    text-decoration: none;
+    padding: 12px 15px;
+    border-radius: 6px;
+    font-size: 0.9rem;
+    transition: 0.2s;
+}
+
+.sidebar-nav a:hover {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+.sidebar-nav a.active {
+    background-color: #186b54;
+    font-weight: 600;
+    color: white;
+}
+
+/* Sidebar Footer (Profile & Logout) */
+.sidebar-footer {
+    margin-top: auto;
+    border-top: 1px solid #186b54;
+    padding-top: 20px;
+}
+
+.user-profile {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.user-avatar {
+    background-color: #d1fae5;
+    color: #0b4d3c;
+    font-weight: bold;
+    width: 36px;
+    height: 36px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 6px;
+    font-size: 0.9rem;
+}
+
+.user-info .name {
+    font-weight: 700;
+    font-size: 0.85rem;
+    line-height: 1.2;
+}
+
+.user-info .role {
+    font-size: 0.7rem;
+    color: #a7f3d0;
+}
+
+.logout-btn {
+    display: block;
+    text-align: center;
+    background-color: rgba(255, 255, 255, 0.08);
+    color: white;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    transition: 0.2s;
+}
+
+.logout-btn:hover {
+    background-color: #e74c3c;
+}
+
+/* =========================================
+   MAIN CONTENT AREA
+========================================= */
+.main-content {
+    margin-left: 250px;
+    padding: 40px 50px;
+    min-height: 100vh;
+    flex: 1;
+    max-width: 1000px;
+}
+
+.page-header {
+    margin-bottom: 30px;
+}
+
+.page-header h2 {
+    font-size: 1.8rem;
+    color: #0f172a;
+    margin-bottom: 5px;
+}
+
+.page-header p {
+    color: #64748b;
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   CALENDAR UI & TOGGLES
+========================================= */
+.journal-controls {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    background: white;
+    padding: 15px 20px;
+    border-radius: 10px;
+    border: 1px solid #e2e8f0;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.02);
+}
+
+/* Toggle Switch */
+.mode-toggle {
+    display: flex;
+    background: #f1f5f9;
+    border-radius: 8px;
+    overflow: hidden;
+    border: 1px solid #cbd5e1;
+}
+
+.toggle-btn {
+    padding: 10px 20px;
+    border: none;
+    background: transparent;
+    color: #64748b;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    font-family: inherit;
+    font-size: 0.9rem;
+}
+
+.toggle-btn.active {
+    background: #10b981;
+    color: white;
+}
+
+/* Calendar Navigation */
+.month-nav {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+}
+
+.month-nav button {
+    background: #f8fafc;
+    border: 1px solid #cbd5e1;
+    padding: 8px 12px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: bold;
+    color: #334155;
+    transition: 0.2s;
+    font-family: inherit;
+}
+
+.month-nav button:hover { 
+    background: #e2e8f0; 
+}
+
+.month-nav h3 { 
+    margin: 0; 
+    font-size: 1.2rem; 
+    min-width: 150px; 
+    text-align: center; 
+    color: #0f172a;
+}
+
+/* Calendar Grid */
+.calendar-wrapper {
+    background: white;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    padding: 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05);
+}
+
+.calendar-header {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    font-weight: bold;
+    color: #64748b;
+    margin-bottom: 10px;
+    padding-bottom: 10px;
+    border-bottom: 2px solid #f1f5f9;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 10px;
+}
+
+.calendar-cell {
+    aspect-ratio: 1;
+    border: 1px solid #e2e8f0;
+    border-radius: 8px;
+    padding: 10px;
+    display: flex;
+    flex-direction: column;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    position: relative;
+}
+
+.calendar-cell:hover {
+    border-color: #10b981;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.15);
+}
+
+.calendar-cell.empty { 
+    background: transparent; 
+    border: none; 
+    cursor: default; 
+}
+
+.calendar-cell.empty:hover { 
+    box-shadow: none; 
+    border: none; 
+}
+
+/* Cell States */
+.date-num { 
+    font-weight: bold; 
+    color: #334155; 
+}
+
+.cell-today { 
+    background-color: #f0fdf4; 
+    border-color: #86efac; 
+}
+
+.cell-today .date-num { 
+    color: #16a34a; 
+}
+
+.journal-indicator {
+    margin-top: auto;
+    background: #3b82f6;
+    color: white;
+    font-size: 0.75rem;
+    padding: 3px 6px;
+    border-radius: 4px;
+    text-align: center;
+    font-weight: bold;
+}
+
+/* =========================================
+   MODALS (Create & View)
+========================================= */
+.modal-overlay {
+    display: none;
+    position: fixed;
+    top: 0; 
+    left: 0; 
+    width: 100%; 
+    height: 100%;
+    background: rgba(15, 23, 42, 0.6);
+    backdrop-filter: blur(2px);
+    z-index: 1000;
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    padding: 30px;
+    border-radius: 12px;
+    width: 100%;
+    max-width: 600px;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+    max-height: 90vh;
+    overflow-y: auto;
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px; 
+    right: 20px;
+    font-size: 1.8rem;
+    cursor: pointer;
+    color: #94a3b8;
+    transition: 0.2s;
+}
+
+.modal-close:hover {
+    color: #ef4444;
+}
+
+/* =========================================
+   JOURNAL FORM STYLES (Inside Modal)
+========================================= */
+.journal-form label {
+    display: block;
+    margin-bottom: 8px;
+    font-weight: 600;
+    color: #1e293b;
+    font-size: 0.95rem;
+}
+
+.journal-form input[type="text"],
+.journal-form textarea {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #cbd5e1;
+    border-radius: 8px;
+    margin-bottom: 20px;
+    font-family: inherit;
+    font-size: 1rem;
+    background-color: #f8fafc;
+    transition: 0.2s ease;
+}
+
+.journal-form input[type="text"]:focus,
+.journal-form textarea:focus {
+    outline: none;
+    border-color: #10b981;
+    background-color: white;
+    box-shadow: 0 0 0 3px rgba(16, 185, 129, 0.15);
+}
+
+.journal-form textarea {
+    resize: vertical;
+    min-height: 120px;
+}
+
+.submit-btn {
+    display: inline-block;
+    width: 100%;
+    padding: 14px 28px;
+    background-color: #059669; /* Theme green */
+    color: white;
+    border: none;
+    border-radius: 8px;
+    font-weight: 700;
+    cursor: pointer;
+    font-size: 1rem;
+    transition: 0.2s ease;
+}
+
+.submit-btn:hover {
+    background-color: #047857;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(5, 150, 105, 0.2);
+}
+
+/* =========================================
+   VIEW JOURNALS CARDS (Inside Modal)
+========================================= */
+.view-card {
+    background: white;
+    padding: 20px;
+    border-radius: 8px;
+    border-left: 5px solid #10b981; /* Matches the theme green */
+    box-shadow: 0 2px 4px rgba(0,0,0,0.05);
+    border-top: 1px solid #e2e8f0;
+    border-right: 1px solid #e2e8f0;
+    border-bottom: 1px solid #e2e8f0;
+    margin-bottom: 15px;
+}
+
+.view-card h4 { 
+    margin: 0 0 10px 0; 
+    color: #0f172a; 
+    font-size: 1.15rem;
+}
+
+.view-card p { 
+    margin: 0; 
+    color: #475569; 
+    font-size: 0.95rem; 
+    line-height: 1.5;
+}
+
+.challenge-box {
+    margin-top: 15px;
+    padding: 12px 15px;
+    background-color: #fef2f2; /* Soft red bg */
+    border: 1px solid #fecaca;
+    border-radius: 6px;
+    color: #b91c1c; /* Dark red text */
+    font-size: 0.9rem;
+}
